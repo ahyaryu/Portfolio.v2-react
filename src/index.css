@@ -1,4 +1,6 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 /* Token desain: ganti warna di sini, seluruh situs ikut berubah */
 @theme{
 --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
@@ -14,4 +16,47 @@ scroll-padding-top: 5rem; /* judul section tidak tertutup navbar */
 }
 body {
 @apply bg-white text-ink antialiased;
+}
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+    --color-brand: #3b82f6;
+    --color-brand-dark: #2563eb;
+    --color-brand-soft: #1e3a5f;
+
+    --color-ink: #e2e8f0;
+    --color-muted: #94a3b8;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: #f1f5f9;
+}
+
+html.dark {
+    background: #080f1d;
+}
+
+body {
+    min-height: 100vh;
+    background-color: #e5edf6;
+    color: #0f192f;
+    font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark body {
+    background-color: #0a1429;
+    color: #e2e8f0;
+}
+
+::selection {
+    background: #3b82f6;
+    color: white;
 }

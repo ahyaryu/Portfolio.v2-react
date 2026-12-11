@@ -1,11 +1,11 @@
-import {FaGmail, FaLinkedin, FaInstagram, FaWhatsapp, FaGithub} from "react-icons/fa6";
+import {FaEnvelope, FaLinkedin, FaInstagram, FaWhatsapp, FaGithub} from "react-icons/fa6";
 export const profile = {
 name : 'ahyar',
 role : 'a master',
 initials : 'E3',
 tagline : 'sederhanakan yang sulit, memudahkan yang rumit',
 cvUrl : 'https://drive.google.com/file/d/1nCkSOGRgwDdhUN4GRz1GwKkbLISvhz6n/view?usp=drive_link',
-photo : './photo.jpeg',
+photo : './profile.light.png',
 about : [
     "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor. Incididunt ut labore et dolore magna aliqua enim ad minim veniam quis.",
     "Sodales ligula in libero sed dignissim lacinia nunc curabitur tortor pellentesque nibh. Aenean quam in scelerisque sem at dolor maecenas mattis ",
@@ -54,7 +54,7 @@ export const skills =[
 ];
 
 export const contacts = [
-    {label: "Email", handle:"yumandanu02@gmail.com", url:"mailto:yumandanu02@gmail.com", icon:FaGmail, color:"hover:text-red-500"},
+    {label: "Email", handle:"yumandanu02@gmail.com", url:"mailto:yumandanu02@gmail.com", icon:FaEnvelope, color:"hover:text-red-500"},
     {label: "Whatsapp", handle:"085724099098", url:"http://wa.me/6285724099098", icon:FaWhatsapp, color:"hover:text-green-500"},
     {label: "Github ", handle:"github.com/ahyaryu", url:"https://github.com/ahyaryu", icon:FaGithub, color:"hover:text-slate-900"},
     {label: "LinkedIn", handle:"Linkedin.org/ahyar", url:"linkedin.com/in/muhamad-achyar-4a7b78288", icon:FaLinkedin, color:"hover:text-blue-500"},
