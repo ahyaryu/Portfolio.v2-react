@@ -36,17 +36,13 @@ export default function About({ profile }) {
 
                 <div className="grid gap-8 md:grid-cols-2 md:gap-12 md:items-start">
 
-                    {/* LEFT: About Paragraph */}
                     <div className="space-y-4 text-justify text-base leading-relaxed text-mauve-600 dark:text-mauve-200 lg:text-lg">
                         {profile.about.map((paragraph, index) => (
                             <p key={index}>{paragraph}</p>
                         ))}
                     </div>
 
-                    {/* RIGHT: Other Information */}
                     <div className="space-y-6">
-
-                        {/* Stats */}
                         <div className="grid grid-cols-3 gap-3 sm:gap-4">
                             {profile.stats.map((stat) => (
                                 <StatCard
@@ -57,9 +53,8 @@ export default function About({ profile }) {
                             ))}
                         </div>
 
-                        {/* Focus Area */}
                         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors sm:p-6 dark:border-slate-700 dark:bg-[#1E293B]">
-                            <h3 className="text-lg font-bold">What Should I Do</h3>
+                            <h3 className="text-lg font-bold">What I Do</h3>
                             <ul className="mt-5 space-y-5">
                                 {profile.focusArea.map((area, index) => (
                                     <FocusItem
@@ -75,7 +70,6 @@ export default function About({ profile }) {
                     </div>
                 </div>
 
-                {/* BOTTOM CENTER: Domains */}
                 <div className="mt-8 flex justify-center md:mt-12">
                     <div className="w-full max-w-5xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors sm:p-6 dark:border-slate-700 dark:bg-[#1E293B]">
                         <h3 className="text-center text-lg font-bold">Domains</h3>

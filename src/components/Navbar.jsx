@@ -31,7 +31,6 @@ export default function Navbar({
         >
             <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
 
-                {/* Logo */}
                 <a href="#hero" className="flex items-center gap-2 font-bold">
                     <span className="grid size-9 place-items-center rounded-lg bg-brand text-sm text-white">
                         {initials}
@@ -42,7 +41,6 @@ export default function Navbar({
                     </span>
                 </a>
 
-                {/* Menu Navigasi */}
                 <ul className="hidden items-center gap-8 md:flex">
                     {links.map((link) => (
                         <li key={link.id}>
@@ -56,7 +54,6 @@ export default function Navbar({
                     ))}
                 </ul>
 
-                {/* Tombol Tema */}
                 <div className="flex items-center gap-3">
 
                     <button
@@ -86,7 +83,6 @@ export default function Navbar({
                         </span>
                     </button>
 
-                    {/* Mobile Menu */}
                     <button
                         type="button"
                         onClick={() => setIsOpen(!isOpen)}
@@ -117,7 +113,6 @@ export default function Navbar({
                 </div>
             </nav>
 
-            {/* Mobile Navigation */}
             {isOpen && (
                 <ul className="space-y-1 border-t border-slate-100 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900 md:hidden">
                     {links.map((link) => (

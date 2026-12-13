@@ -39,7 +39,6 @@ html.dark body {
     color: white;
 }
 
-/* Initial portfolio preloader */
 .preloader {
     animation: preloader-fade-in 0.25s ease-out both;
 }
@@ -86,7 +85,6 @@ html.dark body {
 }
 
 
-/* Animated theme toggle */
 .theme-toggle {
     transform: translateZ(0);
     transition:
