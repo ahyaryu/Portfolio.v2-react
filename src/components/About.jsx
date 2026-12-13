@@ -1,4 +1,3 @@
-
 import SectionTitle from './SectionTitle';
 
 function StatCard({ value, label }) {
@@ -15,7 +14,7 @@ function StatCard({ value, label }) {
 function FocusItem({ number, title, description }) {
     return (
         <li className="flex gap-4">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-soft text-sm font-bold text-brand">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100 text-sm font-bold text-blue-700 dark:bg-brand-soft dark:text-blue-300">
                 {String(number).padStart(2, '0')}
             </span>
             <div>
@@ -48,7 +47,7 @@ export default function About({ profile }) {
                     <div className="space-y-6">
 
                         {/* Stats */}
-                        <div className=" grid grid-cols-3 gap-3 sm:gap-4">
+                        <div className="grid grid-cols-3 gap-3 sm:gap-4">
                             {profile.stats.map((stat) => (
                                 <StatCard
                                     key={stat.label}
@@ -73,23 +72,26 @@ export default function About({ profile }) {
                             </ul>
                         </div>
 
-                        {/* Domains */}
-                        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors sm:p-6 dark:border-slate-700 dark:bg-[#1E293B]">
-                            <h3 className="text-lg font-bold">Domains</h3>
-                            <ul className="mt-4 flex flex-wrap gap-2">
-                                {profile.domains.map((domain) => (
-                                    <li
-                                        key={domain}
-                                        className="rounded-full bg-blue-100 px-3 py-1.5 text-sm font-medium text-blue-700 dark:bg-brand-soft dark:text-blue-300"
-                                    >
-                                        {domain}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-
                     </div>
                 </div>
+
+                {/* BOTTOM CENTER: Domains */}
+                <div className="mt-8 flex justify-center md:mt-12">
+                    <div className="w-full max-w-5xl rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-colors sm:p-6 dark:border-slate-700 dark:bg-[#1E293B]">
+                        <h3 className="text-center text-lg font-bold">Domains</h3>
+                        <ul className="mt-4 flex flex-wrap justify-center gap-2">
+                            {profile.domains.map((domain) => (
+                                <li
+                                    key={domain}
+                                    className="rounded-full bg-blue-100 px-3 py-1.5 text-sm text-center font-medium text-blue-700 dark:bg-brand-soft dark:text-blue-300"
+                                >
+                                    {domain}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+
             </div>
         </section>
     );

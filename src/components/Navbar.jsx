@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { FiMoon, FiSun } from "react-icons/fi";
 
 export default function Navbar({
     initials,
@@ -71,9 +72,18 @@ export default function Navbar({
                                 ? "Light Mode"
                                 : "Dark Mode"
                         }
-                        className="grid size-10 place-items-center rounded-lg text-xl transition hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800"
+                        className="theme-toggle grid size-10 place-items-center rounded-full border border-slate-200 bg-white/80 text-slate-700 shadow-sm transition-colors duration-300 hover:border-blue-300 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-amber-300 dark:hover:border-blue-500 dark:hover:bg-slate-700"
                     >
-                        {theme === "dark" ? "☀️" : "🌙"}
+                        <span
+                            key={theme}
+                            className={`theme-toggle-icon ${theme === "dark" ? "theme-icon-sun" : "theme-icon-moon"}`}
+                        >
+                            {theme === "dark" ? (
+                                <FiSun size={19} aria-hidden="true" />
+                            ) : (
+                                <FiMoon size={19} aria-hidden="true" />
+                            )}
+                        </span>
                     </button>
 
                     {/* Mobile Menu */}

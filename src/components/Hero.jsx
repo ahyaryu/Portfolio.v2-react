@@ -5,7 +5,7 @@ export default function Hero({profile}){
             <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-[1.4fr_1fr]">
                 <div>
                     <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                    Halo, my name is <span className="text-brand">{profile.name}</span>
+                    Heloo, my name is <span className="text-brand">{profile.name}</span>
                     </h1>
                     <p className="mt-3 text-xl font-semibold text-slate-700 dark:text-slate-300">
                         {profile.role}

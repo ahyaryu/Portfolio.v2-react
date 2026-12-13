@@ -1,13 +1,14 @@
 
 import { useEffect, useState } from "react";
 
-import Navbar from "./components/navbar";
+import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Preloader from "./components/Preloader";
 
 import {
     profile,
@@ -18,6 +19,16 @@ import {
 } from "./data/portfolio";
 
 export default function App() {
+
+    const [isLoading, setIsLoading] = useState(true);
+
+    useEffect(() => {
+        const loadingTimer = window.setTimeout(() => {
+            setIsLoading(false);
+        }, 1100);
+
+        return () => window.clearTimeout(loadingTimer);
+    }, []);
 
     const [theme, setTheme] = useState(() => {
         const savedTheme = localStorage.getItem("theme");
@@ -46,6 +57,8 @@ export default function App() {
 
     return (
         <>
+            {isLoading && <Preloader />}
+            <div className={isLoading ? "invisible" : "visible"}>
             <Navbar initials={profile.initials} links={navLinks} theme={theme} toggleTheme={toggleTheme}/>
             <main className="mx-auto max-w-7xl bg-slate-100 px-4 pt-30 transition-colors duration-300 dark:bg-[#080F1D]">
                 <Hero profile={profile} theme={theme} />
@@ -56,6 +69,7 @@ export default function App() {
             </main>
 
             <Footer name={profile.name} />
+            </div>
         </>
     );
 }

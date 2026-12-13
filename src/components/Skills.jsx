@@ -36,7 +36,7 @@ export default function Skills({ skills }) {
             <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <SectionTitle
                     eyebrow="Skills"
-                    title="what this that push me"
+                    title="What things that push me"
                 />
 
                 <div className="grid gap-6 md:grid-cols-3">

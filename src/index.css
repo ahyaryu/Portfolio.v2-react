@@ -1,34 +1,12 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
-/* Token desain: ganti warna di sini, seluruh situs ikut berubah */
-@theme{
---font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
---color-brand: #2563eb; /* GANTI dengan warna favoritmu */
---color-brand-dark: #1d4ed8;
---color-brand-soft: #eff6ff;
---color-ink: #0f172a;
---color-muted: #64748b;
-}
-html {
-scroll-behavior: smooth; /* gulir halus saat menu diklik */
-scroll-padding-top: 5rem; /* judul section tidak tertutup navbar */
-}
-body {
-@apply bg-white text-ink antialiased;
-}
-
-@import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
     --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-
     --color-brand: #3b82f6;
     --color-brand-dark: #2563eb;
     --color-brand-soft: #1e3a5f;
-
     --color-ink: #e2e8f0;
     --color-muted: #94a3b8;
 }
@@ -59,4 +37,100 @@ html.dark body {
 ::selection {
     background: #3b82f6;
     color: white;
+}
+
+/* Initial portfolio preloader */
+.preloader {
+    animation: preloader-fade-in 0.25s ease-out both;
+}
+
+.preloader-logo {
+    animation: preloader-pulse 1s ease-in-out infinite alternate;
+}
+
+.preloader-progress {
+    transform-origin: left;
+    animation: preloader-loading 1.05s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes preloader-loading {
+    from { transform: scaleX(0.04); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes preloader-pulse {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(-5px) scale(1.04); }
+}
+
+@keyframes preloader-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader-logo,
+    .preloader-progress,
+    .preloader,
+    .theme-toggle-icon {
+        animation-duration: 0.01ms;
+        animation-iteration-count: 1;
+    }
+
+    .theme-toggle,
+    .theme-toggle:hover,
+    .theme-toggle:active {
+        transition-duration: 0.01ms;
+        transform: none;
+    }
+}
+
+
+/* Animated theme toggle */
+.theme-toggle {
+    transform: translateZ(0);
+    transition:
+        transform 0.25s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.theme-toggle:hover {
+    transform: rotate(12deg);
+    box-shadow: 0 4px 14px rgb(59 130 246 / 18%);
+}
+
+.theme-toggle:active {
+    transform: scale(0.88) rotate(-8deg);
+}
+
+.theme-toggle:focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 3px;
+}
+
+.theme-toggle-icon {
+    display: grid;
+    place-items: center;
+    animation: theme-icon-enter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.theme-icon-sun {
+    color: #f59e0b;
+}
+
+.theme-icon-moon {
+    color: #64748b;
+}
+
+@keyframes theme-icon-enter {
+    from {
+        opacity: 0;
+        transform: rotate(-110deg) scale(0.45);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+    }
 }

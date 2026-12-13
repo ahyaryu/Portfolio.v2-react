@@ -1,4 +1,3 @@
-
 import LikeButton from "./LikeButton";
 
 export default function ProjectCard({ project }) {
