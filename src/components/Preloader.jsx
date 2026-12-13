@@ -1,7 +1,7 @@
 export default function Preloader() {
     return (
         <div
-            className="preloader fixed inset-0 z-[100] flex min-h-screen items-center justify-center bg-slate-100 text-slate-900 dark:bg-[#080F1D] dark:text-white"
+            className="preloader fixed inset-0 z-100 flex min-h-screen items-center justify-center bg-slate-100 text-slate-900 dark:bg-[#080F1D] dark:text-white"
             role="status"
             aria-label="Loading portfolio"
         >
